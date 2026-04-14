@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Heart, RefreshCw, ShoppingBag, Flame } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { NFTS } from '../data/nfts';
 import BidModal from './BidModal';
 
@@ -16,7 +17,9 @@ const TodaysPicks = () => {
     activeCategory === "Tất cả" || item.category === activeCategory
   );
 
-  const handlePlaceBid = (nft) => {
+  const handlePlaceBid = (e, nft) => {
+    e.preventDefault();
+    e.stopPropagation();
     setSelectedNft(nft);
     setIsModalOpen(true);
   };
@@ -62,42 +65,44 @@ const TodaysPicks = () => {
                 transition={{ duration: 0.3 }}
                 className="card-nft group"
               >
-                <div className="relative mb-6 overflow-hidden rounded-xl aspect-square">
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                  />
-                  <div className="absolute top-3 right-3 bg-dark/60 backdrop-blur-md px-3 py-1 rounded-lg flex items-center gap-1 border border-white/10">
-                    <Heart size={14} className="text-accent-pink fill-accent-pink" />
-                    <span className="text-xs font-bold">{item.likes}</span>
-                  </div>
-                  <div className="absolute inset-0 bg-dark/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                     <button className="flex items-center gap-2 bg-primary hover:bg-primary-hover px-6 py-2 rounded-full font-bold transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 shadow-xl shadow-primary/40">
-                        <ShoppingBag size={18} />
-                        Mua ngay
-                     </button>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between mb-4">
-                  <h4 className="font-bold text-lg truncate flex-1 hover:text-primary transition-colors cursor-pointer">{item.title}</h4>
-                  <span className="bg-primary/20 text-primary border border-primary/30 px-2 py-0.5 rounded text-[10px] font-bold">BSC</span>
-                </div>
-
-                <div className="flex items-center justify-between mb-4">
-                  <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-purple-500 to-pink-500"></div>
-                    <div>
-                      <p className="text-[10px] text-gray-400">Người tạo</p>
-                      <p className="text-xs font-bold hover:text-primary cursor-pointer transition-colors">@{item.author}</p>
+                <Link to={`/item/${item.id}`}>
+                  <div className="relative mb-6 overflow-hidden rounded-xl aspect-square">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                    />
+                    <div className="absolute top-3 right-3 bg-dark/60 backdrop-blur-md px-3 py-1 rounded-lg flex items-center gap-1 border border-white/10">
+                      <Heart size={14} className="text-accent-pink fill-accent-pink" />
+                      <span className="text-xs font-bold">{item.likes}</span>
+                    </div>
+                    <div className="absolute inset-0 bg-dark/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                       <div className="flex items-center gap-2 bg-primary hover:bg-primary-hover px-6 py-2 rounded-full font-bold transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 shadow-xl shadow-primary/40">
+                          <ShoppingBag size={18} />
+                          Mua ngay
+                       </div>
                     </div>
                   </div>
-                  <div className="text-right">
-                    <p className="text-[10px] text-gray-400">Giá hiện tại</p>
-                    <p className="text-xs font-bold text-primary">{item.price}</p>
+
+                  <div className="flex items-center justify-between mb-4">
+                    <h4 className="font-bold text-lg truncate flex-1 hover:text-primary transition-colors cursor-pointer">{item.title}</h4>
+                    <span className="bg-primary/20 text-primary border border-primary/30 px-2 py-0.5 rounded text-[10px] font-bold">BSC</span>
                   </div>
-                </div>
+
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center gap-2">
+                      <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-purple-500 to-pink-500"></div>
+                      <div>
+                        <p className="text-[10px] text-gray-400">Người tạo</p>
+                        <p className="text-xs font-bold hover:text-primary cursor-pointer transition-colors">@{item.author}</p>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-[10px] text-gray-400">Giá hiện tại</p>
+                      <p className="text-xs font-bold text-primary">{item.price}</p>
+                    </div>
+                  </div>
+                </Link>
 
                 <div className="flex items-center justify-between pt-4 border-t border-white/5">
                   <button className="flex items-center gap-1 text-xs font-bold text-gray-400 hover:text-primary transition-colors">
@@ -105,7 +110,7 @@ const TodaysPicks = () => {
                     Xem lịch sử
                   </button>
                   <button
-                    onClick={() => handlePlaceBid(item)}
+                    onClick={(e) => handlePlaceBid(e, item)}
                     className="flex items-center gap-1 bg-transparent border border-primary hover:bg-primary text-white text-[10px] font-bold px-4 py-2 rounded-lg transition-all duration-300"
                   >
                     <Flame size={12} className="text-orange-500 fill-orange-500" />

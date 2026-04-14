@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { Search, Wallet, User, LogOut, Menu, X } from 'lucide-react';
+import { Search, Wallet, User, LogOut, Menu, X, ChevronDown } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { useWallet } from '../context/WalletContext';
+import { useToast } from '../context/ToastContext';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const Navbar = () => {
-  const { account, isConnecting, connectWallet, disconnectWallet } = useWallet();
+  const { account, isConnecting, disconnectWallet } = useWallet();
+  const { addToast } = useToast();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
@@ -18,11 +20,24 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const handleDisconnect = () => {
+    disconnectWallet();
+    addToast("Đã ngắt kết nối ví", "info");
+  };
+
   const navLinks = [
     { name: 'Trang chủ', path: '/' },
-    { name: 'Khám phá', path: '/explore' },
+    {
+      name: 'Khám phá',
+      path: '/explore',
+      submenu: [
+        { name: 'Khám phá NFT', path: '/explore' },
+        { name: 'Tác giả', path: '/authors' },
+        { name: 'Bảng xếp hạng', path: '/ranking' }
+      ]
+    },
+    { name: 'Hoạt động', path: '/activity' },
     { name: 'Tạo mới', path: '/create' },
-    { name: 'Liên hệ', path: '/contact' },
   ];
 
   return (
@@ -41,14 +56,15 @@ const Navbar = () => {
         {/* Desktop Nav Links */}
         <ul className="hidden md:flex items-center gap-8 font-bold">
           {navLinks.map((link) => (
-            <li key={link.name}>
+            <li key={link.name} className="relative group/nav">
               <Link
                 to={link.path}
-                className={`transition-colors relative py-2 ${
+                className={`flex items-center gap-1 transition-colors relative py-2 ${
                   location.pathname === link.path ? 'text-primary' : 'hover:text-primary'
                 }`}
               >
                 {link.name}
+                {link.submenu && <ChevronDown size={14} />}
                 {location.pathname === link.path && (
                   <motion.div
                     layoutId="nav-underline"
@@ -56,6 +72,20 @@ const Navbar = () => {
                   />
                 )}
               </Link>
+
+              {link.submenu && (
+                <div className="absolute top-full left-0 mt-2 w-48 bg-dark-card border border-white/10 rounded-xl py-2 opacity-0 invisible group-hover/nav:opacity-100 group-hover/nav:visible transition-all shadow-2xl z-50">
+                  {link.submenu.map(sub => (
+                    <Link
+                      key={sub.name}
+                      to={sub.path}
+                      className="block px-4 py-2 hover:bg-white/5 text-sm transition-colors font-bold"
+                    >
+                      {sub.name}
+                    </Link>
+                  ))}
+                </div>
+              )}
             </li>
           ))}
         </ul>
@@ -77,12 +107,12 @@ const Navbar = () => {
                 <div className="w-6 h-6 rounded-full bg-gradient-to-r from-primary to-purple-500"></div>
                 <span className="text-xs">{account}</span>
               </button>
-              <div className="absolute right-0 mt-2 w-48 bg-dark-card border border-white/10 rounded-xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50">
-                <button className="flex items-center gap-2 w-full px-4 py-2 hover:bg-white/5 text-sm transition-colors">
+              <div className="absolute right-0 mt-2 w-48 bg-dark-card border border-white/10 rounded-xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50 shadow-2xl">
+                <Link to="/author/1" className="flex items-center gap-2 w-full px-4 py-2 hover:bg-white/5 text-sm transition-colors">
                   <User size={16} /> Hồ sơ
-                </button>
+                </Link>
                 <button
-                  onClick={disconnectWallet}
+                  onClick={handleDisconnect}
                   className="flex items-center gap-2 w-full px-4 py-2 hover:bg-white/5 text-sm text-red-400 transition-colors"
                 >
                   <LogOut size={16} /> Đăng xuất
@@ -90,14 +120,13 @@ const Navbar = () => {
               </div>
             </div>
           ) : (
-            <button
-              onClick={connectWallet}
-              disabled={isConnecting}
-              className="flex items-center gap-2 bg-primary hover:bg-primary-hover text-white px-5 py-2 rounded-full font-bold transition-all disabled:opacity-50"
+            <Link
+              to="/connect"
+              className="flex items-center gap-2 bg-primary hover:bg-primary-hover text-white px-5 py-2 rounded-full font-bold transition-all"
             >
               <Wallet size={20} />
-              <span className="hidden sm:inline">{isConnecting ? 'Đang kết nối...' : 'Kết nối ví'}</span>
-            </button>
+              <span className="hidden sm:inline">Kết nối ví</span>
+            </Link>
           )}
 
           {/* Mobile Menu Toggle */}
@@ -122,25 +151,31 @@ const Navbar = () => {
             <ul className="p-4 space-y-4 font-bold">
               {navLinks.map((link) => (
                 <li key={link.name}>
-                  <Link
-                    to={link.path}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className={`block py-2 ${location.pathname === link.path ? 'text-primary' : ''}`}
-                  >
-                    {link.name}
-                  </Link>
+                  {link.submenu ? (
+                    <div className="space-y-4">
+                      <p className="text-gray-400 text-xs uppercase tracking-wider">{link.name}</p>
+                      {link.submenu.map(sub => (
+                        <Link
+                          key={sub.name}
+                          to={sub.path}
+                          onClick={() => setIsMobileMenuOpen(false)}
+                          className="block pl-4 py-1"
+                        >
+                          {sub.name}
+                        </Link>
+                      ))}
+                    </div>
+                  ) : (
+                    <Link
+                      to={link.path}
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className={`block py-2 ${location.pathname === link.path ? 'text-primary' : ''}`}
+                    >
+                      {link.name}
+                    </Link>
+                  )}
                 </li>
               ))}
-              <div className="pt-4 border-t border-white/10">
-                <div className="flex items-center bg-dark border border-white/10 rounded-full px-4 py-2">
-                  <input
-                    type="text"
-                    placeholder="Tìm kiếm..."
-                    className="bg-transparent border-none outline-none text-sm w-full text-white"
-                  />
-                  <Search size={18} className="text-gray-400" />
-                </div>
-              </div>
             </ul>
           </motion.div>
         )}

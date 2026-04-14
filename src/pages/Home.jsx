@@ -3,6 +3,7 @@ import Hero from '../components/Hero';
 import LiveAuctions from '../components/LiveAuctions';
 import TopSeller from '../components/TopSeller';
 import TodaysPicks from '../components/TodaysPicks';
+import Collections from '../components/Collections';
 
 const Home = () => {
   return (
@@ -10,6 +11,7 @@ const Home = () => {
       <Hero />
       <LiveAuctions />
       <TopSeller />
+      <Collections />
       <TodaysPicks />
     </>
   );

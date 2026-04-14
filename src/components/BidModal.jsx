@@ -1,11 +1,23 @@
 import React, { useState } from 'react';
 import { X, Flame } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useToast } from '../context/ToastContext';
 
 const BidModal = ({ isOpen, onClose, nft }) => {
   const [bidAmount, setBidAmount] = useState("");
+  const { addToast } = useToast();
 
   if (!isOpen) return null;
+
+  const handleSubmit = () => {
+    if (!bidAmount || parseFloat(bidAmount) <= 0) {
+      addToast("Vui lòng nhập số tiền hợp lệ", "error");
+      return;
+    }
+    addToast(`Đã đặt giá ${bidAmount} ETH cho ${nft?.title}!`, "success");
+    onClose();
+    setBidAmount("");
+  };
 
   return (
     <AnimatePresence>
@@ -67,7 +79,10 @@ const BidModal = ({ isOpen, onClose, nft }) => {
               </div>
             </div>
 
-            <button className="w-full bg-primary hover:bg-primary-hover py-5 rounded-2xl font-bold text-lg shadow-xl shadow-primary/20 transition-all flex items-center justify-center gap-2">
+            <button
+              onClick={handleSubmit}
+              className="w-full bg-primary hover:bg-primary-hover py-5 rounded-2xl font-bold text-lg shadow-xl shadow-primary/20 transition-all flex items-center justify-center gap-2"
+            >
               <Flame size={20} className="fill-white" />
               Đặt giá ngay
             </button>

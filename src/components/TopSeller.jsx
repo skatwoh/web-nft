@@ -1,5 +1,6 @@
 import React from 'react';
 import { CheckCircle } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const SELLERS = [
   { id: 1, name: "Crispin Berry", price: "214.2 ETH", image: "https://i.pravatar.cc/150?u=1" },
@@ -24,7 +25,7 @@ const TopSeller = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
           {SELLERS.map((seller) => (
-            <div key={seller.id} className="flex items-center gap-4 p-4 bg-dark-card rounded-2xl border border-white/5 hover:border-primary/50 transition-all cursor-pointer">
+            <Link to={`/author/${seller.id}`} key={seller.id} className="flex items-center gap-4 p-4 bg-dark-card border border-white/5 rounded-2xl hover:border-primary/50 transition-all cursor-pointer group">
               <div className="relative">
                 <img
                   src={seller.image}
@@ -34,10 +35,10 @@ const TopSeller = () => {
                 <CheckCircle size={16} className="absolute -bottom-1 -right-1 text-white fill-primary" />
               </div>
               <div className="overflow-hidden">
-                <h4 className="font-bold text-sm truncate">{seller.name}</h4>
+                <h4 className="font-bold text-sm truncate group-hover:text-primary transition-colors">{seller.name}</h4>
                 <p className="text-xs text-gray-400">{seller.price}</p>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>

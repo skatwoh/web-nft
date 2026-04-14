@@ -1,9 +1,12 @@
 import React, { useState } from 'react';
 import { Upload, Image as ImageIcon, X } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { useToast } from '../context/ToastContext';
 
 const CreateItem = () => {
   const [preview, setPreview] = useState(null);
+  const [name, setName] = useState("");
+  const { addToast } = useToast();
 
   const handleFileChange = (e) => {
     const file = e.target.files[0];
@@ -12,6 +15,17 @@ const CreateItem = () => {
       reader.onloadend = () => setPreview(reader.result);
       reader.readAsDataURL(file);
     }
+  };
+
+  const handleCreate = () => {
+    if (!preview || !name) {
+      addToast("Vui lòng điền đầy đủ thông tin và tải ảnh lên", "error");
+      return;
+    }
+    addToast("Tạo NFT thành công! Đang chờ duyệt...", "success");
+    // Reset form
+    setPreview(null);
+    setName("");
   };
 
   return (
@@ -41,6 +55,8 @@ const CreateItem = () => {
               <label className="block text-lg font-bold">Tên vật phẩm</label>
               <input
                 type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
                 placeholder="Ví dụ: Digital Art Collection"
                 className="w-full bg-dark-card border border-white/10 rounded-2xl px-6 py-4 outline-none focus:border-primary transition-all"
               />
@@ -75,7 +91,10 @@ const CreateItem = () => {
               </div>
             </div>
 
-            <button className="w-full bg-primary hover:bg-primary-hover py-5 rounded-2xl font-bold text-lg shadow-xl shadow-primary/20 transition-all">
+            <button
+              onClick={handleCreate}
+              className="w-full bg-primary hover:bg-primary-hover py-5 rounded-2xl font-bold text-lg shadow-xl shadow-primary/20 transition-all"
+            >
               Tạo vật phẩm
             </button>
           </div>
@@ -99,10 +118,13 @@ const CreateItem = () => {
                   </button>
                 )}
               </div>
-              <div className="h-6 w-32 bg-white/5 rounded-lg mb-4"></div>
+              <h4 className="font-bold text-lg mb-2 truncate">{name || "Tên vật phẩm"}</h4>
               <div className="flex justify-between items-center">
-                <div className="h-4 w-20 bg-white/5 rounded-lg"></div>
-                <div className="h-4 w-12 bg-white/5 rounded-lg"></div>
+                <div className="flex items-center gap-2">
+                  <div className="w-6 h-6 rounded-full bg-primary"></div>
+                  <span className="text-xs text-gray-400 font-bold">@you</span>
+                </div>
+                <div className="text-primary font-bold text-sm">0.00 ETH</div>
               </div>
             </div>
           </div>

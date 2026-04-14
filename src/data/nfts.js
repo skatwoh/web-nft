@@ -7,7 +7,20 @@ export const NFTS = [
     category: "Art",
     image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=400&h=400&fit=crop",
     likes: 100,
-    time: "05 : 12 : 07 : 26"
+    time: "05 : 12 : 07 : 26",
+    description: "Tác phẩm nghệ thuật kỹ thuật số độc đáo mô tả sự suy tư của Hamlet trong thế giới hiện đại. Một sự kết hợp hoàn hảo giữa triết học cổ điển và nghệ thuật trừu tượng đương đại.",
+    owner: "Crispin Berry",
+    creator: "SalvadorDali",
+    bids: [
+      { id: 1, user: "Alex_99", amount: "4.95 ETH", time: "2 giờ trước" },
+      { id: 2, user: "NFT_Collector", amount: "4.89 ETH", time: "5 giờ trước" },
+      { id: 3, user: "CryptoKing", amount: "4.50 ETH", time: "1 ngày trước" }
+    ],
+    properties: [
+      { type: "Background", name: "Nebula" },
+      { type: "Character", name: "Cyborg" },
+      { type: "Rarity", name: "Epic" }
+    ]
   },
   {
     id: 2,
@@ -17,7 +30,12 @@ export const NFTS = [
     category: "Music",
     image: "https://images.unsplash.com/photo-1643101809754-43a91784ebec?q=80&w=400&h=400&fit=crop",
     likes: 220,
-    time: "08 : 05 : 12 : 10"
+    time: "08 : 05 : 12 : 10",
+    description: "Âm thanh của sự thức tỉnh, bản nhạc NFT này mang lại cảm hứng vô tận cho người nghe.",
+    owner: "Samson Frost",
+    creator: "Trista_R_W",
+    bids: [],
+    properties: []
   },
   {
     id: 3,
@@ -27,7 +45,12 @@ export const NFTS = [
     category: "Video",
     image: "https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?q=80&w=400&h=400&fit=crop",
     likes: 90,
-    time: "02 : 10 : 45 : 05"
+    time: "02 : 10 : 45 : 05",
+    description: "Khám phá thế giới đại dương sâu thẳm qua những thước phim 4K sống động.",
+    owner: "Tommy Alarez",
+    creator: "Freddie_M",
+    bids: [],
+    properties: []
   },
   {
     id: 4,
@@ -37,7 +60,12 @@ export const NFTS = [
     category: "Art",
     image: "https://images.unsplash.com/photo-1634986666676-ec8fd927c23d?q=80&w=400&h=400&fit=crop",
     likes: 145,
-    time: "01 : 22 : 30 : 15"
+    time: "01 : 22 : 30 : 15",
+    description: "Ngọn lửa hy vọng không bao giờ tắt giữa đêm đông lạnh giá.",
+    owner: "Windy_Sully",
+    creator: "Tyler_S",
+    bids: [],
+    properties: []
   },
   {
     id: 5,
@@ -47,7 +75,12 @@ export const NFTS = [
     category: "Utility",
     image: "https://images.unsplash.com/photo-1633167606207-d840b5070fc2?q=80&w=400&h=400&fit=crop",
     likes: 310,
-    time: "04 : 15 : 20 : 00"
+    time: "04 : 15 : 20 : 00",
+    description: "Vũ trụ hình học với sự đối xứng hoàn hảo.",
+    owner: "Monica_Laza",
+    creator: "Cosmos_K",
+    bids: [],
+    properties: []
   },
   {
     id: 6,
@@ -57,7 +90,12 @@ export const NFTS = [
     category: "Music",
     image: "https://images.unsplash.com/photo-1614850523296-d8c1af93d400?q=80&w=400&h=400&fit=crop",
     likes: 180,
-    time: "06 : 08 : 12 : 45"
+    time: "06 : 08 : 12 : 45",
+    description: "Những giấc mơ kỹ thuật số về một tương lai tươi sáng.",
+    owner: "Matt_Damy",
+    creator: "Future_A",
+    bids: [],
+    properties: []
   },
   {
     id: 7,
@@ -67,7 +105,12 @@ export const NFTS = [
     category: "Utility",
     image: "https://images.unsplash.com/photo-1614728263952-84ea206f99b6?q=80&w=400&h=400&fit=crop",
     likes: 520,
-    time: "10 : 00 : 00 : 00"
+    time: "10 : 00 : 00 : 00",
+    description: "Thành phố ánh đèn neon rực rỡ và đầy nguy hiểm.",
+    owner: "Crispin Berry",
+    creator: "Neon_J",
+    bids: [],
+    properties: []
   },
   {
     id: 8,
@@ -77,6 +120,11 @@ export const NFTS = [
     category: "Art",
     image: "https://images.unsplash.com/photo-1614730321146-b6fa6a46bac4?q=80&w=400&h=400&fit=crop",
     likes: 275,
-    time: "03 : 18 : 55 : 30"
+    time: "03 : 18 : 55 : 30",
+    description: "Cảnh quan thanh khiết và kỳ ảo của một thế giới xa xôi.",
+    owner: "Samson Frost",
+    creator: "Nature_B",
+    bids: [],
+    properties: []
   },
 ];
